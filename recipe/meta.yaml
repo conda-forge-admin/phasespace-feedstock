@@ -6,8 +6,8 @@ package:
   version: {{ version }}
 
 source:
-  url: https://github.com/zfit/phasespace/archive/{{ version }}.tar.gz
-  sha256: 92a9fcdc320b20fb7d3381efacea25e4c6355552f5e9c20f716179515b9c22f6
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: f07e9bec3ad5036d86c52bf62f5c7ac3dd5e76a71113f9c015fd14712eac3436
 
 build:
   number: 0
@@ -18,32 +18,43 @@ requirements:
   host:
     - pip
     - python {{ python_min }}
-    - setuptools_scm
-    - setuptools_scm_git_archive
-    - setuptools
+    - hatchling >=1.27
+    - hatch-vcs
   run:
     - python >={{ python_min }}
-    - tensorflow >=2.15
-    - tensorflow-probability >=0.23
-    - particle
-    - decaylanguage
-    - vector
+    - numpy
+    # upstream only requires numpy; the TensorFlow backend, the particle/decaylanguage
+    # stack and vector are optional extras there and deliberately kept as hard deps here
+    - tensorflow >=2.19.0
+    - tensorflow-probability >=0.25.0
+    - particle >=0.25.0
+    - decaylanguage >=0.19.0
+    - vector >=1.5.2
+  run_constrained:
+    # remaining optional extras (jax, fromdecay): not installed, only version-bounded
+    - jax >=0.4.18
+    - zfit >=0.12.0
+    - zfit-physics >=0.6
 
 test:
   requires:
+    - pip
     - python {{ python_min }}
   imports:
     - phasespace
+    - phasespace.backend
     - phasespace.kinematics
     - phasespace.phasespace
     - phasespace.random
+  commands:
+    - pip check
 
 about:
   home: https://github.com/zfit/phasespace
   license: BSD-3-Clause
   license_family: BSD
   license_file: LICENSE
-  summary: Phase space generation implemented in TensorFlow
+  summary: Raubold and Lynch n-body phase space generation with TensorFlow, NumPy, and JAX
   doc_url: https://phasespace.readthedocs.io
   dev_url: https://github.com/zfit/phasespace
 
