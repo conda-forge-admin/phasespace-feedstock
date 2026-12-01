@@ -7,11 +7,11 @@ Home: https://github.com/zfit/phasespace
 
 Package license: BSD-3-Clause
 
-Summary: Phase space generation implemented in TensorFlow
+Summary: Raubold and Lynch n-body phase space generation with TensorFlow, NumPy, and JAX
 
 Development: https://github.com/zfit/phasespace
 
-Documentation: https://phasespace.readthedocs.io
+Documentation: https://phasespace.readthedocs.io/
 
 Current build status
 ====================
